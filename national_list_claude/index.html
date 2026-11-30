@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>各国のナショナルチャンピオン（Claude 版）</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1d2430;
+      --sub: #5b6575;
+      --line: #dfe3ea;
+      --accent: #c2410c;
+      --chip: #eef1f5;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14171c;
+        --card: #1d2128;
+        --text: #e6e9ee;
+        --sub: #9aa3b2;
+        --line: #2e343e;
+        --accent: #fb923c;
+        --chip: #272c35;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    main { max-width: 1080px; margin: 0 auto; padding: 28px 18px 48px; }
+    h1 { font-size: 26px; margin: 0 0 10px; letter-spacing: .02em; }
+    .lead {
+      background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+      border-radius: 8px; padding: 12px 16px; margin: 0 0 22px; color: var(--sub); font-size: 15px;
+    }
+    .lead p { margin: 4px 0; }
+    a { color: var(--accent); }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 18px; }
+    .bar button {
+      font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+      padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    }
+    .bar button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .bar input {
+      font: inherit; font-size: 14px; flex: 1 1 200px; min-width: 0; padding: 7px 12px;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text);
+    }
+    .count { color: var(--sub); font-size: 13px; margin: 0 0 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+      display: flex; flex-direction: column; text-decoration: none; color: inherit;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.10); }
+    .thumb { aspect-ratio: 16 / 9; background: var(--chip); position: relative; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb .pl {
+      position: absolute; inset: 0; display: grid; place-items: center; color: var(--sub); font-size: 14px;
+    }
+    .thumb .tag {
+      position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.72); color: #fff;
+      font-size: 12px; padding: 2px 8px; border-radius: 4px;
+    }
+    .body { padding: 10px 12px 12px; }
+    .country { font-size: 13px; color: var(--sub); }
+    .name { font-size: 17px; font-weight: 700; margin: 2px 0 6px; }
+    .event { display: inline-block; font-size: 12px; background: var(--chip); padding: 2px 8px; border-radius: 4px; }
+    .empty { color: var(--sub); padding: 24px 0; }
+    footer { margin-top: 32px; color: var(--sub); font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>各国のナショナルチャンピオン</h1>
+  <div class="lead">
+    <p>このページは <a href="https://kb-satou.github.io/yoyo_national_list/">各国のナショナル大会</a> をもとに、Claude で作り直したものです。</p>
+    <p>元のページは、<a href="https://www.wyyc2025.com/news/prelim-results-semifinal-order/">WYYC2025 1A Semifinal のシード選手リスト</a>から、各国のナショナル大会の動画（再生リスト）を集めたものです。</p>
+  </div>
+
+  <div class="bar" role="group" aria-label="地域で絞る">
+    <button type="button" data-region="all" aria-pressed="true">すべて</button>
+    <button type="button" data-region="アジア" aria-pressed="false">アジア</button>
+    <button type="button" data-region="ヨーロッパ" aria-pressed="false">ヨーロッパ</button>
+    <button type="button" data-region="アメリカ大陸" aria-pressed="false">アメリカ大陸</button>
+    <button type="button" data-region="オセアニア" aria-pressed="false">オセアニア</button>
+    <input type="search" id="q" placeholder="国・選手・大会名で探す" aria-label="国・選手・大会名で探す">
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    動画をクリックすると YouTube が開きます。サムネイルが出ないものは再生リストです。
+  </footer>
+</main>
+
+<script>
+const DATA = [
+  ["日本", "Japan", "アジア", "Ryuichi Nakamura", "JN25", "https://www.youtube.com/playlist?list=PLafXw3_TWOd--O7tVJE2SrLDMSyc2sriy"],
+  ["中国", "China", "アジア", "Congcong Wu", "CYML 2024", "https://www.youtube.com/watch?v=KqEg9tlZPAk&list=PLtSFFLma1-Qx7PFP6l3WzPGJXWxoedTNT&index=7"],
+  ["韓国", "Republic of Korea", "アジア", "Jae Hwi Seung", "KNYC 2025", "https://www.youtube.com/watch?v=RJhvYDKXU5Y&list=PLQOtwaWY-Thk1vJttq3da0ePYkKjPdF2j&index=5"],
+  ["台湾", "Taiwan", "アジア", "Cheng-Hsun Chung", "TYYC 2024", "https://www.youtube.com/watch?v=I1pSkGsAdJI&list=PLMMQm_GI3v1kgHgIX2sRO-nXEVH2iFBbD&index=1"],
+  ["シンガポール", "Singapore", "アジア", "Xavier Ng", "SYYC 2024", "https://www.youtube.com/watch?v=ODSsDEgy3dc&list=PLq9PRApZdBeOnpI4S_TiWFA6DdnUSP0ZS&index=35"],
+  ["タイ", "Thailand", "アジア", "Garbkamol Limangkul", "TNYC", "https://www.youtube.com/watch?v=p-J5OAq9PDg&list=PL9ZiB0R87ZejA9fNIdmnSx_QqUcqr4xY_&index=1"],
+  ["ベトナム", "Vietnam", "アジア", "Quoc Khanh Dang", "VNYC 2024", "https://www.youtube.com/watch?v=olUiSbrJtwU&list=PL_J2eYgMxk2pnFNci26GdEh8EH6E_gOwR&index=1"],
+  ["インドネシア", "Indonesia", "アジア", "Jonathan Sitanggang", "INYC 2024", "https://www.youtube.com/watch?v=qyJ-blguMd8&list=PLW3Ogz1oDKWYnEpOJgcrtEsfYmVfgDIXS&index=19"],
+  ["スペイン", "Spain", "ヨーロッパ", "Hector Fidalgo", "CEYY2025", "https://www.youtube.com/watch?v=mv6iEIc8JWs&list=PLcHcSlUpSrRLg0eClqFAChhePhaeOAqmW&index=1"],
+  ["フランス", "France", "ヨーロッパ", "Williams Thamrong", "FNYC 2025", "https://www.youtube.com/watch?v=RUNTkhKTYqI&list=PLmd-CsR67i-J_A-G8kN4Zwo_DWV7-K7J9&index=3"],
+  ["ドイツ", "Germany", "ヨーロッパ", "Navid Safdari", "GYYM 2024", "https://www.youtube.com/watch?v=Np5CPW-suW0&list=PLOirXCiBepby7gOFUbWvsdRyPE15FJc9y&index=13"],
+  ["イギリス", "United Kingdom", "ヨーロッパ", "Tianhao Liu", "Nats25", "https://www.youtube.com/watch?v=mhTvB6UDyK4&list=PL2q6mUz--C2ZEeJWA01j1_eKDtB0JD_TA&index=9"],
+  ["ポーランド", "Poland", "ヨーロッパ", "Kacper Pałatyński", "PYYN24", "https://www.youtube.com/watch?v=kyb0qncgNhs"],
+  ["チェコ", "Czechia", "ヨーロッパ", "Michael Malík", "CYYN 2024", "https://www.youtube.com/watch?v=ESUt_YrUd2w&list=PL6uljJ394GQLnP2RibeXOwGs0nSxJdckn&index=2"],
+  ["スロバキア", "Slovakia", "ヨーロッパ", "Martin Koprna", "SYN 2025", "https://www.youtube.com/watch?v=cPIc3c7v91c&list=PLmd-CsR67i-J3d-t6hRcZQ4YxDjSbf3PQ&index=1"],
+  ["アメリカ", "United States", "アメリカ大陸", "Connor Seals", "US Nationals 2025", "https://www.youtube.com/playlist?list=PLAMAWYjFPS85xrppNczmXQj-WU7wQAwQA"],
+  ["カナダ", "Canada", "アメリカ大陸", "Terrance Wang", "Canadian Nationals 2025", "https://www.youtube.com/playlist?list=PLMW1AGZCo5ZugoxHcm_8OaO5FFbtSKkeQ"],
+  ["メキシコ", "Mexico", "アメリカ大陸", "Betty Gallegos", "CMYY 2024", "https://www.youtube.com/watch?v=6FEMVjoQgCU"],
+  ["オーストラリア", "Australia", "オセアニア", "Allon Chen", "ANYC 2025", "https://www.youtube.com/watch?v=zpDVmuagOBQ&list=PLskNrtOd6V1FfRW8-PdH6g_UZ61TWXx9F&index=1"],
+];
+
+const grid = document.getElementById("grid");
+const count = document.getElementById("count");
+const q = document.getElementById("q");
+const buttons = [...document.querySelectorAll(".bar button")];
+let region = "all";
+
+function videoId(url) {
+  try { return new URL(url).searchParams.get("v"); } catch { return null; }
+}
+
+function esc(s) {
+  return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function render() {
+  const word = q.value.trim().toLowerCase();
+  const rows = DATA.filter(([ja, en, reg, name, ev]) =>
+    (region === "all" || reg === region) &&
+    (!word || [ja, en, name, ev].join(" ").toLowerCase().includes(word))
+  );
+  count.textContent = `${rows.length} か国`;
+  if (!rows.length) { grid.innerHTML = '<p class="empty">見つかりませんでした。</p>'; return; }
+  grid.innerHTML = rows.map(([ja, en, reg, name, ev, url]) => {
+    const id = videoId(url);
+    const thumb = id
+      ? `<img loading="lazy" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="">`
+      : `<div class="pl">▶ 再生リスト</div>`;
+    const tag = url.includes("list=") ? (id ? "動画＋リスト" : "再生リスト") : "動画";
+    return `<a class="card" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+      <div class="thumb">${thumb}<span class="tag">${tag}</span></div>
+      <div class="body">
+        <div class="country">${esc(ja)} / ${esc(en)}</div>
+        <div class="name">${esc(name)}</div>
+        <span class="event">${esc(ev)}</span>
+      </div>
+    </a>`;
+  }).join("");
+}
+
+buttons.forEach(b => b.addEventListener("click", () => {
+  region = b.dataset.region;
+  buttons.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render();
+}));
+q.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
