@@ -37,6 +37,7 @@
   button:hover { border-color: var(--accent); }
   .side { background: var(--panel); border-left: 1px solid var(--line); padding: 14px 16px; overflow: auto; }
   .side h1 { font-size: 17px; margin: 0 0 2px; }
+  .side p.lead a { color: var(--accent); }
   .side p.lead { margin: 0 0 12px; color: var(--sub); font-size: 13px; }
   ol.steps { list-style: none; margin: 0; padding: 0; }
   ol.steps li { padding: 6px 8px; border-left: 3px solid transparent; border-radius: 0 6px 6px 0; cursor: pointer; }
@@ -119,6 +120,7 @@
   <aside class="side">
     <h1>メタスラック（スロー版）</h1>
     <p class="lead" id="lead"></p>
+    <p class="lead"><a href="https://kb-satou.github.io/">← トップページ（kb-satou.github.io）</a></p>
     <div class="vars" hidden><div class="res" id="res"></div></div>
     <ol class="steps" id="steps"></ol>
     <div class="legend" id="legend"></div>
@@ -2114,7 +2116,11 @@ try {
 
 const E = MSL, $ = (id) => document.getElementById(id);
 const sim = E.simulate(), frames = sim.frames, N = frames.length;
-$('lead').textContent = E.trick.lead || ''; $('legend').innerHTML = E.trick.legend || '';
+$('lead').textContent = E.trick.lead || '';
+{ // 説明の「おめめさん（@omeme_enjoyoy）のスロー動画」を、元の投稿へのリンクにする
+  const KEY = 'おめめさん（@omeme_enjoyoy）のスロー動画', tx = $('lead').textContent, k = tx.indexOf(KEY);
+  if (k >= 0) { const an = document.createElement('a'); an.href = 'https://x.com/omeme_enjoyoy/status/1532736570176204800'; an.target = '_blank'; an.rel = 'noopener'; an.textContent = KEY;
+    $('lead').textContent = ''; $('lead').append(tx.slice(0, k), an, tx.slice(k + KEY.length)); } } $('legend').innerHTML = E.trick.legend || '';
 
 const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const stage = $('stage');
