@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>メタスラック 3D（スロー版）</title>
+<meta name="description" content="おめめさんのスロー動画を正にした、ヨーヨーの技「メタスラック」の糸の 3D。指と糸の掛かり方を、好きな向きから再生して見られる。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="メタスラック 3D（スロー版）">
+<meta property="og:description" content="おめめさんのスロー動画を正にした、ヨーヨーの技「メタスラック」の糸の 3D。指と糸の掛かり方を、好きな向きから再生して見られる。">
+<meta property="og:url" content="https://kb-satou.github.io/y3d/metaslack-slow/">
+<meta property="og:image" content="https://kb-satou.github.io/y3d/metaslack-slow/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --bg: #f4f2ee; --panel: #ffffff; --ink: #1f2328; --sub: #5d6570; --line: #d9d5cd;
@@ -78,6 +87,10 @@
     .hud .touch { display: none; }   /* 長い読み取りの注は 3D に被るので、スマホでは「説明・手順」の中だけ */
     .views { top: auto; bottom: 10px; left: max(12px, env(safe-area-inset-left, 0px)); flex-wrap: wrap; }
   }
+  /* ?og（サムネを撮る表示）：3D だけ */
+  .og .side, .og .bar, .og .views, .og #legend, .og #seglegend, .og .hud, .og #triX, .og #triY, .og #triZ, .og .hud .dec, .og .hud .now, .og .hud .touch, .og .hud .mount { display: none !important; }
+  .og .app { grid-template-columns: 1fr; grid-template-rows: 1fr; height: 100vh; }
+  .og .hud .word { font-size: 30px; }
   .vars { font-size: 13px; margin: 0 0 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
   .vars label { display: block; cursor: pointer; }
   .vars div + div { margin-top: 6px; }
@@ -2389,6 +2402,11 @@ function loop(now) {
   controls.update(); { const d = camera.position.distanceTo(controls.target); scene.fog.near = Math.max(0.05, d - 0.12); scene.fog.far = d + 0.5; } renderer.render(scene, camera); tags();
   requestAnimationFrame(loop);
 }
+// ?og：サムネ（X などに貼ったときの絵）を撮るための表示。3D だけにして止める。&t=秒 &cam=カメラ位置x,y,z,注視点x,y,z で絵を決める
+{ const q = new URLSearchParams(location.search);
+  if (q.has('og')) { document.documentElement.classList.add('og'); setPlaying(false); pos = Math.min(N - 1, Math.round(+(q.get('t') || 60) * E.FPS));
+    const c = (q.get('cam') || '').split(',').map(Number); if (c.length === 6 && c.every(isFinite)) { touched = true; camera.position.set(c[0], c[1], c[2]); controls.target.set(c[3], c[4], c[5]); }
+    $('names').checked = q.get('names') !== '0'; } }
 draw(); requestAnimationFrame(loop);
 </script>
 </body>
