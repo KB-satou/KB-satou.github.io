@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>各国の1Aナショナルチャンピオン2026</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1d2430;
+      --sub: #5b6575;
+      --line: #dfe3ea;
+      --accent: #c2410c;
+      --chip: #eef1f5;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14171c;
+        --card: #1d2128;
+        --text: #e6e9ee;
+        --sub: #9aa3b2;
+        --line: #2e343e;
+        --accent: #fb923c;
+        --chip: #272c35;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    main { max-width: 1080px; margin: 0 auto; padding: 28px 18px 48px; }
+    h1 { font-size: 26px; margin: 0 0 10px; letter-spacing: .02em; }
+    .lead {
+      background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+      border-radius: 8px; padding: 12px 16px; margin: 0 0 22px; color: var(--sub); font-size: 15px;
+    }
+    .lead p { margin: 4px 0; }
+    a { color: var(--accent); }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 18px; }
+    .bar button {
+      font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+      padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    }
+    .bar button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .bar input {
+      font: inherit; font-size: 14px; flex: 1 1 200px; min-width: 0; padding: 7px 12px;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text);
+    }
+    .count { color: var(--sub); font-size: 13px; margin: 0 0 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .card .main { display: flex; flex-direction: column; flex: 1; text-decoration: none; color: inherit; }
+    .card .pl-link {
+      display: block; border-top: 1px solid var(--line); padding: 8px 12px; font-size: 13px;
+      text-decoration: none; color: var(--accent);
+    }
+    .card .pl-link:hover { background: var(--chip); }
+    .card .pl-none { border-top: 1px solid var(--line); padding: 8px 12px; font-size: 13px; color: var(--sub); }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+      display: flex; flex-direction: column; text-decoration: none; color: inherit;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.10); }
+    .thumb { aspect-ratio: 16 / 9; background: var(--chip); position: relative; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb .pl {
+      position: absolute; inset: 0; display: grid; place-items: center; color: var(--sub); font-size: 14px;
+    }
+    .thumb .tag {
+      position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.72); color: #fff;
+      font-size: 12px; padding: 2px 8px; border-radius: 4px;
+    }
+    .body { padding: 10px 12px 12px; }
+    .country { font-size: 13px; color: var(--sub); }
+    .name { font-size: 17px; font-weight: 700; margin: 2px 0 6px; }
+    .guess { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 4px; border: 1px dashed var(--sub); color: var(--sub); margin-left: 4px; }
+    .memo { font-size: 12px; color: var(--sub); margin-top: 6px; }
+    .event { display: inline-block; font-size: 12px; background: var(--chip); padding: 2px 8px; border-radius: 4px; }
+    .empty { color: var(--sub); padding: 24px 0; }
+    footer { margin-top: 32px; color: var(--sub); font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>各国の1Aナショナルチャンピオン2026</h1>
+  <div class="lead">
+    <p>世界大会の <a href="https://iyyf.org/wyyc2026-rules/2026-seeding-rules/">シードのルール（IYYF「Seeding Rules (WYYC2026)」）</a>：には「前の年の世界大会の初日から今年の世界大会の前日までに開かれた国内大会の 1A 優勝者がセミファイナルにシードされます。その期間に同じ国の大会が 2 回あるときは、先に開かれたほうだけが数えられます。前の年の世界大会の 2 位・3 位もセミファイナルにシードされます」とあります。</p>
+    <p>しかしだれがどの大会でシードを取ったかの公式記録はありません（<a href="https://worldyoyocontest.org/registered-contestant/">登録選手のページ</a>には「Semi」とあるだけです）。またシードの対象になる国内大会の一覧も、IYYF のサイトにはありません（2026/11/30現在）</p>
+    <p>なので AI パワーをつかってシード対象となったであろう大会を推定しました。</p>
+    <p>選手は <a href="https://worldyoyocontest.org/wp-content/uploads/2026/08/wyyc2026-fsorder-d3.pdf">WYYC2026（姫路）DAY3 出場順</a> の 1A セミファイナルでシードされた 20 人（31〜50 番）です。</p>
+  </div>
+
+  <div class="bar" role="group" aria-label="地域で絞る">
+    <button type="button" data-region="all" aria-pressed="true">すべて</button>
+    <button type="button" data-region="アジア" aria-pressed="false">アジア</button>
+    <button type="button" data-region="ヨーロッパ" aria-pressed="false">ヨーロッパ</button>
+    <button type="button" data-region="アメリカ大陸" aria-pressed="false">アメリカ大陸</button>
+    <button type="button" data-region="オセアニア" aria-pressed="false">オセアニア</button>
+    <button type="button" data-region="アフリカ" aria-pressed="false">アフリカ</button>
+    <input type="search" id="q" placeholder="国・選手・大会名で探す" aria-label="国・選手・大会名で探す">
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    カードを押すと優勝演技の動画が、下の「再生リスト」を押すとその大会の 1A の再生リストが YouTube で開きます。
+  </footer>
+</main>
+
+<script>
+const DATA = [
+  // [国(日), 国(英), 地域, 選手, 大会, 確かさ(true=出典で確認 / false=推定), 動画URL, メモ, 大会の再生リストURL(null=見つからず)]
+  ["アメリカ", "United States", "アメリカ大陸", "Thomas Rajan", "US Nationals 2026", true, "https://www.youtube.com/watch?v=QrE50EVZJzQ", "", "https://www.youtube.com/playlist?list=PLUgsMXfTEVDg"],
+  ["スペイン", "Spain", "ヨーロッパ", "Hector Fidalgo", "CEYY 2025", true, "https://www.youtube.com/watch?v=mv6iEIc8JWs", "", "https://www.youtube.com/playlist?list=PLcHcSlUpSrRLg0eClqFAChhePhaeOAqmW"],
+  ["イギリス", "United Kingdom", "ヨーロッパ", "Harry Gould", "UK Nationals 2026", true, "https://www.youtube.com/watch?v=ghMUigqyWKA", "", "https://www.youtube.com/playlist?list=PL2q6mUz--C2b-4ZdTB4Ckgrqnzl3ZCtq1"],
+  ["ドイツ", "Germany", "ヨーロッパ", "Neo Siepmann", "GYYM 2025", true, "https://www.youtube.com/watch?v=PBkPa1-xXns", "", "https://www.youtube.com/playlist?list=PLOirXCiBepbwcjvEdJqBXH-vGKIoUmDmO"],
+  ["メキシコ", "Mexico", "アメリカ大陸", "Carlos Esparza", "CMYY 2026", true, "https://www.youtube.com/watch?v=GX2ofVnuZCk", "Avanzados 部門で 1 位", "https://www.youtube.com/playlist?list=PL1uwC-9SWJoorx2dJKMx-YZuWno8bDaKL"],
+  ["香港", "Hong Kong", "アジア", "Leo Chan", "HKYYC 2026", true, "https://www.youtube.com/watch?v=l4s7X3Ud44A", "", "https://www.youtube.com/playlist?list=PLnig8s5YDDd1TyuVv2L--5jYF0YxrrmVr"],
+  ["日本", "Japan", "アジア", "Togo Katsuda", "JN26", true, "https://www.youtube.com/watch?v=GcNGHpjCD10", "", "https://www.youtube.com/playlist?list=PLE-rxFMUOUiw"],
+  ["チェコ", "Czechia", "ヨーロッパ", "Jakub Dolejš", "CYYN 2025", true, "https://www.youtube.com/watch?v=IMW7BwKbQyU", "", "https://www.youtube.com/playlist?list=PL6uljJ394GQKldppvjV9nTHdm5-dlJTfl"],
+  ["韓国", "Republic of Korea", "アジア", "Donghun Nam", "KNYC 2026", true, "https://www.youtube.com/watch?v=--_8XQB0Lmo", "", "https://www.youtube.com/playlist?list=PLHMdAOoBAQuM"],
+  ["カナダ", "Canada", "アメリカ大陸", "Terrance Wang", "Canadian Nationals 2026", true, "https://www.youtube.com/watch?v=p9p2e4Rrh68", "", "https://www.youtube.com/playlist?list=PLMW1AGZCo5ZtWCFv8A1qKIM2m5YwsDOEg"],
+  ["シンガポール", "Singapore", "アジア", "Xavier Ng", "SYYC 2026", true, "https://www.youtube.com/watch?v=j70qXGAJQS4", "", "https://www.youtube.com/playlist?list=PLK9KjJCi1-Y8"],
+  ["台湾", "Taiwan", "アジア", "Cheng Hsun Chung", "TYYC 2026", true, "https://www.youtube.com/watch?v=XmYFV2w-XEY", "", null],
+  ["タイ", "Thailand", "アジア", "Garbkamol Limangkul", "THNYC 2026", true, "https://www.youtube.com/watch?v=St8hTk8rwM4", "", "https://www.youtube.com/playlist?list=PL9ZiB0R87ZegQaBFVuih52qRD6I9xhIR7"],
+  ["インドネシア", "Indonesia", "アジア", "Jonathan Sitanggang", "INYC 2026", true, "https://www.youtube.com/watch?v=VghTKLVhbWU", "", "https://www.youtube.com/playlist?list=PLaqNPTxyjiHw"],
+  ["オーストラリア", "Australia", "オセアニア", "Allon Chen", "ANYC 2026", true, "https://www.youtube.com/watch?v=2Rj2EN9rY0M", "", "https://www.youtube.com/playlist?list=PLT0rcURJaXzs"],
+  ["ロシア", "Russia", "ヨーロッパ", "Leonid Nemchik", "RYYC 2025", true, "https://www.youtube.com/watch?v=i-gLANus5gA", "IYYF が 2026 年 7 月にこの大会の結果でシードを出すと発表", "https://www.youtube.com/playlist?list=PL0jMT81AdbFEsHTyaOcCfWiALoAznUTS4"],
+  ["ブラジル", "Brazil", "アメリカ大陸", "Filipe Fenrich", "Campeonato Brasileiro 2025", true, "https://www.youtube.com/watch?v=a0WNFi4ysGU", "", "https://www.youtube.com/playlist?list=PLC2R1gXXiZTBL7DgeViguW_wna1_LdtXD"],
+  ["モロッコ", "Morocco", "アフリカ", "Younes Ouahi", "CDF 2026（フランス）Open 部門", false, "https://www.youtube.com/watch?v=aVOuc4y9OgY", "1A ではなく Open 部門（国内大会のシード対象外）で優勝。ルール上どのシードかは見つからず", "https://www.youtube.com/playlist?list=PL0Jdp8OLrs9I-ZfeWgh_wtTsxR4YwGDml"],
+  ["アメリカ", "United States", "アメリカ大陸", "Hunter Feuerstein", "WYYC2025 2 位", true, "https://www.youtube.com/watch?v=7XicGah5yjM", "国内大会ではなく、前の年の世界大会 2 位でシード", "https://www.youtube.com/playlist?list=PLLZgz06ZM8XVDpl4Cf95tLerYsY_YOwnG"],
+  ["アメリカ", "United States", "アメリカ大陸", "Chandler Steele", "WYYC2025 3 位", true, "https://www.youtube.com/watch?v=ZvatXDCLSj0", "国内大会ではなく、前の年の世界大会 3 位でシード", "https://www.youtube.com/playlist?list=PLLZgz06ZM8XVDpl4Cf95tLerYsY_YOwnG"],
+];
+
+const grid = document.getElementById("grid");
+const count = document.getElementById("count");
+const q = document.getElementById("q");
+const buttons = [...document.querySelectorAll(".bar button")];
+let region = "all";
+
+function videoId(url) {
+  try { return new URL(url).searchParams.get("v"); } catch { return null; }
+}
+
+function esc(s) {
+  return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function render() {
+  const word = q.value.trim().toLowerCase();
+  const rows = DATA.filter(([ja, en, reg, name, ev]) =>
+    (region === "all" || reg === region) &&
+    (!word || [ja, en, name, ev].join(" ").toLowerCase().includes(word))
+  );
+  count.textContent = `${rows.length} 人`;
+  if (!rows.length) { grid.innerHTML = '<p class="empty">見つかりませんでした。</p>'; return; }
+  grid.innerHTML = rows.map(([ja, en, reg, name, ev, sure, url, memo, pl]) => {
+    const id = url && videoId(url);
+    const href = url || "https://www.youtube.com/results?search_query=" + encodeURIComponent(`${name} ${ev} 1A`);
+    const thumb = id
+      ? `<img loading="lazy" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="">`
+      : `<div class="pl">🔍 YouTube で探す</div>`;
+    const tag = url ? (url.includes("list=") ? "動画＋リスト" : "動画") : "動画は未確認";
+    const plLink = pl
+      ? `<a class="pl-link" href="${esc(pl)}" target="_blank" rel="noopener noreferrer">▶ ${esc(ev)} の再生リスト</a>`
+      : `<div class="pl-none">再生リストは見つかりませんでした</div>`;
+    return `<div class="card">
+      <a class="main" href="${esc(href)}" target="_blank" rel="noopener noreferrer">
+        <div class="thumb">${thumb}<span class="tag">${tag}</span></div>
+        <div class="body">
+          <div class="country">${esc(ja)} / ${esc(en)}</div>
+          <div class="name">${esc(name)}</div>
+          <span class="event">${esc(ev)}</span>${sure ? "" : '<span class="guess">推定</span>'}
+          ${memo ? `<div class="memo">${esc(memo)}</div>` : ""}
+        </div>
+      </a>
+      ${plLink}
+    </div>`;
+  }).join("");
+}
+
+buttons.forEach(b => b.addEventListener("click", () => {
+  region = b.dataset.region;
+  buttons.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render();
+}));
+q.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
