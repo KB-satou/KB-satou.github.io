@@ -70,6 +70,7 @@
     .bar input[type=range] { flex-basis: 100%; order: -1; height: 32px; }
     .bar .time { min-width: 0; }
     .bar button, .bar select, .views button { min-height: 40px; }
+    .views { gap: 4px; } .views button { padding: 4px 7px; font-size: 13px; }
     .hud { max-width: 94%; }
     .hud .word { font-size: 16px; }
     .hud .dec, .hud .now { font-size: 12.5px; }
@@ -103,6 +104,7 @@
       <div class="touch" id="touch"></div>
     </div>
     <div class="views">
+      <button data-view="home">はじめ</button>
       <button data-view="me">演者側</button>
       <button data-view="front">正面</button>
       <button data-view="top">真上</button>
@@ -2331,6 +2333,7 @@ function tags() {
   });
 }
 const VIEWS = {
+  home: { p: [0.108, 1.64, -0.734], t: [0.04, 0.0, 0.03], need: 0.78 },   // 始まりの視点（ユーザー 2026-11-30 の画面から）：正面側の斜め上から見下ろす。x は画面の左向き
   me: { p: [0.15, 0.10, 2.4], t: [0.15, 0.0, 0.03], need: 1.75 },
   front: { p: [0.02, 0.06, -1.5], t: [0.02, -0.05, 0.03], need: 1.15 },
   top: { p: [0.02, 1.5, 0.3], t: [0.02, 0.0, 0.05], need: 1.15 },
@@ -2351,8 +2354,7 @@ function resize() {
   renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix();
   if (!touched) setView(curView);
 }
-// スマホ（縦長）は「手元」から始める：「演者側」は腕まで入れるので、縦長だと手と糸が小さくなりすぎる
-new ResizeObserver(resize).observe(stage); resize(); setView(matchMedia('(max-width: 760px)').matches ? 'hands' : 'me');
+new ResizeObserver(resize).observe(stage); resize(); setView('home');
 
 const playBtn = $('play');
 function setPlaying(p) { playing = p; playBtn.textContent = p ? '⏸ 止める' : '▶ 再生'; }
